@@ -11,12 +11,19 @@ app secrets stay there.
 
 ## Install from a terminal
 
-From the official public repository, run:
+From the official public repository, check out the newest stable release, then install. The newest
+stable release is the one marked **Latest** on the
+[Releases page](https://github.com/HQBase/hqbase/releases). Replace `vX.Y.Z` with its tag:
 
 ```bash
+git fetch --tags
+git checkout vX.Y.Z
 pnpm install
 pnpm hqbase install --name production
 ```
+
+Operator commands stop when the checkout is newer than the newest signed stable release, for
+example on the `main` branch or a Nightly tag. The error names the stable tag to check out.
 
 Choose a short name for the deployment; this example uses `production`. Keep that name for later
 operator commands. The installer creates the required Cloudflare resources, applies database
@@ -86,10 +93,12 @@ checks the signed release and database compatibility, then records a D1 Time Tra
 the active Worker version.
 
 The in-app update needs Workers Builds, so a deployment installed from a terminal cannot use it.
-Update that deployment from the same checkout:
+Update that deployment from the same checkout. Check out the newest stable release, then update:
 
 ```bash
-git pull
+git fetch --tags
+git checkout vX.Y.Z
+pnpm install
 pnpm hqbase update --name production
 ```
 
@@ -104,7 +113,7 @@ database can discard newer mail or other writes, so it always remains a delibera
 
 The deployment record is the source of the generated Wrangler configuration. To make the deployed
 Worker match the record again, for example after an operator command stopped before it deployed,
-run:
+run this from a checkout of the newest stable release:
 
 ```bash
 pnpm hqbase redeploy --name production
