@@ -29,8 +29,10 @@ MCP connects an AI tool to HQBase through a remote MCP server.
 7. Sign in to HQBase, check the requested access, and select **Allow**.
 
 If your MCP client supports refresh tokens, the requested access includes **Stay connected until you
-revoke access**. The client then stays connected after its access token expires, and you do not
-need to connect again. Revoke the connection in **Agents** when you no longer want it.
+revoke access**. The client then uses a refresh token to stay connected after its access token
+expires. You must connect again only if you revoke the connection, reset your password, or the
+client does not use its refresh token before the token expires. Revoke the connection in **Agents**
+when you no longer want it.
 
 **Mail actions** is selected by default for complete email workflows. Choose **Read-only** when the
 client must not change or send mail.
@@ -105,7 +107,7 @@ MCP uses these OAuth permissions:
 | `mail:read` | List visible mailboxes and conversations, search and open mail, and download attachments. |
 | `mail:write` | Mark mail read or unread, add or remove stars, archive mail, and move it to Trash. |
 | `mail:send` | Manage private drafts, draft labels, and attachments; send new mail, reply, and forward. |
-| `offline_access` | Keep the connection active with a refresh token until you revoke it. HQBase requests it for clients that support refresh tokens. |
+| `offline_access` | Keep the connection active with a refresh token. The connection ends when you revoke it, reset your password, or the refresh token expires. HQBase requests it for clients that support refresh tokens. |
 
 ## Connect via SKILL.md
 
