@@ -88,6 +88,13 @@ Return to the verified public HQBase client with:
 pnpm hqbase oauth --name production --mode official
 ```
 
+The command deploys the new configuration for the release that the Worker runs now. It never
+updates HQBase to a newer release. If a newer signed stable release is available, the command saves
+the change, stops before it deploys, and asks you to run `pnpm hqbase update --name production`.
+The update then deploys the saved OAuth configuration with the new release. Run these commands from
+a checkout of the newest stable release, as described in the
+[Deployment reference](/docs/guides/deployment/#install-from-a-terminal).
+
 HQBase derives every direct callback from the configured canonical origin, performs the token
 exchange in the customer Worker, encrypts the temporary grant in an HTTP-only cookie, and revokes
 it after the operation. OAuth callback URLs are excluded from invocation logs, and grants are never

@@ -11,12 +11,19 @@ app secrets stay there.
 
 ## Install from a terminal
 
-From the official public repository, run:
+From the official public repository, check out the newest stable release, then install. The newest
+stable release is the one marked **Latest** on the
+[Releases page](https://github.com/HQBase/hqbase/releases). Replace `vX.Y.Z` with its tag:
 
 ```bash
+git fetch --tags
+git checkout vX.Y.Z
 pnpm install
 pnpm hqbase install --name production
 ```
+
+Operator commands stop when the checkout is newer than the newest signed stable release, for
+example on the `main` branch or a Nightly tag. The error names the stable tag to check out.
 
 Choose a short name for the deployment; this example uses `production`. Keep that name for later
 operator commands. The installer creates the required Cloudflare resources, applies database
@@ -85,8 +92,38 @@ Use [Updates](/docs/guides/updates/) for the normal update flow. Before making a
 checks the signed release and database compatibility, then records a D1 Time Travel bookmark and
 the active Worker version.
 
+The in-app update needs Workers Builds, so a deployment installed from a terminal cannot use it.
+Update that deployment from the same checkout. Check out the newest stable release, then update:
+
+```bash
+git fetch --tags
+git checkout vX.Y.Z
+pnpm install
+pnpm hqbase update --name production
+```
+
+The command installs the current signed stable release with the saved deployment configuration.
+If the deployment already runs that release, the command only finishes an update step that did not
+complete before.
+
 If an update fails, HQBase prints separate commands for restoring the Worker and D1. Restoring the
 database can discard newer mail or other writes, so it always remains a deliberate choice.
+
+## Apply the deployment configuration again
+
+The deployment record is the source of the generated Wrangler configuration. To make the deployed
+Worker match the record again, for example after an operator command stopped before it deployed,
+run this from a checkout of the newest stable release:
+
+```bash
+pnpm hqbase redeploy --name production
+```
+
+The command writes the configuration again from `.hqbase/deployments/<name>/manifest.json`, says
+whether the file changed, and deploys it for the active signed release. It does not change the
+release version, the database, Worker secrets, or resources outside the deployment record. If a
+newer signed stable release is available, it stops and asks you to run `pnpm hqbase update` first.
+Add `--dry-run` to write nothing and deploy nothing.
 
 ## Move the workspace address
 
