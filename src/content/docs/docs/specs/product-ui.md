@@ -198,8 +198,11 @@ The original HTML remains in customer storage; sanitization happens when the mes
   can organize, and shows a mixed state when only some of them are selected. While conversations
   are selected, the header shows the number selected in place of the folder name, and **Move to
   Trash** and **Clear selection** in place of the label filter. **Move to Trash** moves each
-  selected conversation to Trash, reports how many moved and how many did not, and clears the
-  selection. The selection clears when the folder changes.
+  selected conversation to Trash, reports how many moved and how many did not, and clears those
+  conversations from the selection. While the move runs, the button shows its progress, for
+  example **Moving 3 of 10**. A move continues when the person opens another folder, and
+  conversations selected there stay selected. The selection clears when the folder changes or
+  the layout becomes compact.
 - On desktop, in a folder other than Trash, a row that the person can organize shows a **Move
   conversation to Trash** icon button over the time lane while the pointer is on the row, or while
   the button has keyboard focus. The button uses the current conversation-row surface and covers
