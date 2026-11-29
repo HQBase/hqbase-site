@@ -231,8 +231,9 @@ while the server delivers the message.
   that conversation, it opens as a detached window so that you can see it.
 - While a message is sending, HQBase keeps the saved draft and its local recovery copy. If you try
   to close or reload the tab, the browser asks you to confirm.
-- A retry uses the same draft send operation. See
-  [Drafts are private and automatic](#drafts-are-private-and-automatic).
+- Every send of a draft, including **Retry**, uses the same draft send operation. A changed message
+  can use that operation only while delivery has not started. After one of the two warnings,
+  delivery has started. See [Drafts are private and automatic](#drafts-are-private-and-automatic).
 
 ## Use the composer on desktop and mobile
 
