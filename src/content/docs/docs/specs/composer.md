@@ -155,10 +155,10 @@ For inbound mail, the default recipient is the validated `Reply-To` address list
 otherwise the sender. You can change the recipients before sending. Existing messages without
 stored `Reply-To` information continue to use the sender.
 
-Every expanded message has **Reply** and **Forward** actions. A message that has other recipients
-also has **Reply all** between them. Choosing one targets that exact message, including a message
-revealed from behind the earlier-message divider. The larger actions after the final message remain
-shortcuts for the conversation's latest message.
+Every expanded message has **Reply** and **Forward** actions. When **Reply all** adds a recipient
+that **Reply** does not, the message also has **Reply all** between them. Choosing one targets that
+exact message, including a message revealed from behind the earlier-message divider. The larger
+actions after the final message remain shortcuts for the conversation's latest message.
 
 For a reply, HQBase:
 
