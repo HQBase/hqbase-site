@@ -15,7 +15,7 @@ remain private to their author, and are checked again before anything is sent.
 | Forward | Starts with your default sending mailbox and adds the selected message and its files as context. |
 | Add a file | Uploads it to your installation and keeps it attached to that draft only. |
 | Insert an image | Keeps it private, places it at the cursor, and sends it inside the message. |
-| Send | Rechecks mailbox access, the From address, and the domain before delivering anything. |
+| Send | Closes the composer at once, rechecks mailbox access, the From address, and the domain, then tells you when the message is sent. |
 
 ## Drafts are private and automatic
 
@@ -203,6 +203,28 @@ before send. The combined files must meet the normal attachment count and size l
 original attachment is unavailable or the combined files exceed a limit, HQBase does not send the
 message and keeps the draft.
 
+## Know when a message is sent
+
+When you select **Send** or press the keyboard shortcut, the composer checks the recipients,
+content, uploads, and signature first. If the check passes, the composer closes at once and a
+**Sending message…** notice appears (**Sending reply…** for a reply). You can continue to work
+while the server delivers the message.
+
+- When the server confirms delivery, the notice changes to **Message sent.** or **Reply sent.**
+  and the send sound plays. The message then appears in **Sent** and in its conversation. HQBase
+  removes the draft and its local recovery copy only after this confirmation.
+- When sending fails, the composer opens again with the same recipients, subject, content,
+  signature, attachments, and reply or forward context. The composer shows the reason above its
+  footer. The notice changes to **Message not sent.** or **Reply not sent.**, shows the same
+  reason, and gives a **Retry** action. **Retry** and **Send** both send the current composer
+  content again.
+- A reply or forward that you sent from its conversation opens again in the same place. If you left
+  that conversation, it opens as a detached window so that you can see it.
+- While a message is sending, HQBase keeps the saved draft and its local recovery copy. If you try
+  to close or reload the tab, the browser asks you to confirm.
+- A retry uses the same draft send operation. If the server reports a pending or uncertain result,
+  do not send a new copy. See [Drafts are private and automatic](#drafts-are-private-and-automatic).
+
 ## Use the composer on desktop and mobile
 
 The composer supports common email formatting, links, lists, quotes, cleaned paste, undo and redo,
@@ -296,6 +318,10 @@ Autosave is debounced, serialized, revision-aware, and backed by local crash rec
 reply context are assembled and validated on the server. Successful sends remove the private draft
 only after delivery is accepted.
 
+During a send, the composer stays mounted but hidden. The editor therefore keeps its full state,
+including its undo history, and a failed send shows the same editor again. For one send, the Worker
+writes independent R2 objects, such as body parts and outgoing attachments, at the same time.
+
 Draft images use private R2 objects with a server-generated content ID. Signature snapshots keep
 small validated base64 image data in D1, below D1's row limit. Before delivery, the Worker replaces
 private draft preview paths and signature data URLs with `cid:` references. Sent inline objects use
@@ -306,8 +332,9 @@ the same private R2 and message-attachment records as received inline images.
 <details>
 <summary>Automated and manual checks</summary>
 
-Automated tests cover the persistence, access, attachment, targeting, and keyboard rules stated in
-this specification.
+Automated tests cover the persistence, access, attachment, targeting, keyboard, and send-feedback
+rules stated in this specification. Send-feedback tests cover success, failure with restore, and
+retry.
 
 The deployed staging suite does not automate the full rich-editor and email-rendering matrix. Gmail,
 Apple Mail, Thunderbird, Outlook, and mobile web rendering remain human release-candidate checks;
