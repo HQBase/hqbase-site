@@ -297,14 +297,16 @@ The original HTML remains in customer storage; sanitization happens when the mes
   unread, archive or unarchive, and Trash. The unread action is named **Mark Unread**. In Trash, the
   menu contains read or unread and Restore. It does not repeat star or unstar. The top toolbar
   actions always apply to the accessible conversation. Put compact **Reply** and **Forward** actions
-  after every expanded message. Each expanded message also has one **More message actions** control
+  after every expanded message, with **Reply all** between them when it adds a recipient that
+  **Reply** does not. Each expanded message also has one **More message actions** control
   for Archive or Unarchive and **Move to trash** or Restore on that exact message. Trash is not a
   permanent delete. A message moved to Trash disappears from conversation readers outside Trash.
   The Trash reader shows only messages that are in Trash. If no visible messages remain after an
   exact-message action, return to the folder list. The thread summary, message count, and unread
   count use the same visible messages: non-Trash views exclude messages in Trash, and Trash includes
-  only messages in Trash. Use the larger Reply and Forward treatment after the final message; those
-  actions target that final message.
+  only messages in Trash. Use the larger treatment for these actions after the final message;
+  those actions target that final message. Below 640 CSS pixels, these actions use less
+  padding and spacing, so the actions of one message stay on one line at 360 CSS pixels.
 - Opening an unread conversation marks its accessible unread inbound messages read. Star and unstar
   affect every accessible message in the thread. Archive moves accessible Inbox and Catch-all
   messages without moving Sent copies. Trash moves the accessible messages represented by the

@@ -12,6 +12,7 @@ remain private to their author, and are checked again before anything is sent.
 | --- | --- |
 | Start a new message | Uses your default sending mailbox and saves a private draft. |
 | Reply | Replies to the exact message you selected and prefers the mailbox that received it. |
+| Reply all | Replies the same way and also includes the other people on that message. |
 | Forward | Starts with your default sending mailbox and adds the selected message and its files as context. |
 | Add a file | Uploads it to your installation and keeps it attached to that draft only. |
 | Insert an image | Keeps it private, places it at the cursor, and sends it inside the message. |
@@ -154,9 +155,10 @@ For inbound mail, the default recipient is the validated `Reply-To` address list
 otherwise the sender. You can change the recipients before sending. Existing messages without
 stored `Reply-To` information continue to use the sender.
 
-Every expanded message has **Reply** and **Forward** actions. Choosing one targets that exact
-message, including a message revealed from behind the earlier-message divider. The larger actions
-after the final message remain shortcuts for the conversation's latest message.
+Every expanded message has **Reply** and **Forward** actions. When **Reply all** adds a recipient
+that **Reply** does not, the message also has **Reply all** between them. Choosing one targets that
+exact message, including a message revealed from behind the earlier-message divider. The larger
+actions after the final message remain shortcuts for the conversation's latest message.
 
 For a reply, HQBase:
 
@@ -167,6 +169,22 @@ For a reply, HQBase:
 - follows it with timestamped attributions and a limited copy of every accessible conversation
   message through the selected message that has the same Trash state; and
 - creates both formatted HTML and conventional `>`-quoted plain text.
+
+**Reply all** starts the same reply with more recipients:
+
+- **To** contains the default reply recipients, then the other **To** recipients of the selected
+  message.
+- **Cc** contains the **Cc** recipients of the selected message.
+- HQBase removes duplicates. It also removes the address of every mailbox that you have access
+  to and the address that received the message. It keeps the default reply recipients.
+- HQBase never copies **Bcc** recipients.
+
+**Reply all** appears only when it adds a recipient that **Reply** does not. The usual limit of 50
+recipients applies when you send.
+
+The composer keeps one reply draft for each selected message. If you already have a reply to that
+message, **Reply** and **Reply all** open it. **Reply all** then adds the missing recipients and
+keeps every recipient that is already there. **Reply** never removes recipients.
 
 Formatted quotes can keep safe links, tables, formatting, and supported images. Matching
 content-ID images remain inline attachments. Remote image URLs remain references, so the receiving
