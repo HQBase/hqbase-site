@@ -29,6 +29,12 @@ attach, and remove Worker custom domains. The token stays in the operator's term
 HQBase does not store or log it, send it to the customer Worker, or use it for Wrangler commands.
 Wrangler uses its own authenticated login. The operator unsets the token after the command.
 
+The local `pnpm hqbase oauth` command changes the OAuth mode in the deployment record and the
+generated Wrangler configuration. It then deploys only that configuration for the active signed
+release, with the same release tag and Worker secrets. It never updates the Worker to a newer
+release. When the active release is not the current signed stable release, it keeps the
+saved change, deploys nothing, and tells the operator to run `pnpm hqbase update`.
+
 This exception does not add a manual token fallback to the setup wizard, in-app domain flow, or
 signed update flow. Those product flows continue to use OAuth and fail closed when OAuth is not
 available.

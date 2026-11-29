@@ -85,8 +85,36 @@ Use [Updates](/docs/guides/updates/) for the normal update flow. Before making a
 checks the signed release and database compatibility, then records a D1 Time Travel bookmark and
 the active Worker version.
 
+The in-app update needs Workers Builds, so a deployment installed from a terminal cannot use it.
+Update that deployment from the same checkout:
+
+```bash
+git pull
+pnpm hqbase update --name production
+```
+
+The command installs the current signed stable release with the saved deployment configuration.
+If the deployment already runs that release, the command only finishes an update step that did not
+complete before.
+
 If an update fails, HQBase prints separate commands for restoring the Worker and D1. Restoring the
 database can discard newer mail or other writes, so it always remains a deliberate choice.
+
+## Apply the deployment configuration again
+
+The deployment record is the source of the generated Wrangler configuration. To make the deployed
+Worker match the record again, for example after an operator command stopped before it deployed,
+run:
+
+```bash
+pnpm hqbase redeploy --name production
+```
+
+The command writes the configuration again from `.hqbase/deployments/<name>/manifest.json`, says
+whether the file changed, and deploys it for the active signed release. It does not change the
+release version, the database, Worker secrets, or resources outside the deployment record. If a
+newer signed stable release is available, it stops and asks you to run `pnpm hqbase update` first.
+Add `--dry-run` to write nothing and deploy nothing.
 
 ## Move the workspace address
 
