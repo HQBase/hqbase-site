@@ -215,15 +215,24 @@ while the server delivers the message.
   removes the draft and its local recovery copy only after this confirmation.
 - When sending fails, the composer opens again with the same recipients, subject, content,
   signature, attachments, and reply or forward context. The composer shows the reason above its
-  footer. The notice changes to **Message not sent.** or **Reply not sent.**, shows the same
-  reason, and gives a **Retry** action. **Retry** and **Send** both send the current composer
-  content again.
+  footer until you change the message. The notice changes to **Message not sent.** or **Reply not
+  sent.**, shows the same reason, and gives a **Retry** action. **Retry** and **Send** both send
+  the current composer content again.
+- When the server reports that delivery is pending or uncertain, the message may already be on its
+  way. The composer opens again, and the composer and the notice show **Message may have been
+  sent.** or **Reply may have been sent.** with the reason. **Retry** checks the same send operation
+  again and never delivers a second copy.
+- When the server reports that it accepted the message but could not save it yet, the message is
+  sent. The composer and the notice show **Message sent, but not saved yet.** or **Reply sent, but
+  not saved yet.** **Retry** finishes saving the same message without another delivery.
+- These two warnings stay when you change the message, because a changed message is a different
+  request and cannot use the same send operation. Do not send a new copy.
 - A reply or forward that you sent from its conversation opens again in the same place. If you left
   that conversation, it opens as a detached window so that you can see it.
 - While a message is sending, HQBase keeps the saved draft and its local recovery copy. If you try
   to close or reload the tab, the browser asks you to confirm.
-- A retry uses the same draft send operation. If the server reports a pending or uncertain result,
-  do not send a new copy. See [Drafts are private and automatic](#drafts-are-private-and-automatic).
+- A retry uses the same draft send operation. See
+  [Drafts are private and automatic](#drafts-are-private-and-automatic).
 
 ## Use the composer on desktop and mobile
 
@@ -333,8 +342,9 @@ the same private R2 and message-attachment records as received inline images.
 <summary>Automated and manual checks</summary>
 
 Automated tests cover the persistence, access, attachment, targeting, keyboard, and send-feedback
-rules stated in this specification. Send-feedback tests cover success, failure with restore, and
-retry.
+rules stated in this specification. Send-feedback tests cover success, failure with restore,
+retry, uncertain and accepted-but-unsaved results, and a failed reply after you leave its
+conversation.
 
 The deployed staging suite does not automate the full rich-editor and email-rendering matrix. Gmail,
 Apple Mail, Thunderbird, Outlook, and mobile web rendering remain human release-candidate checks;
