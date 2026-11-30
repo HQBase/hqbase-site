@@ -347,6 +347,13 @@ that exceeds either limit returns `413 ATTACHMENTS_TOO_LARGE`. Send, reply, and 
 name at most 20 staged attachments. Inline images, signature images, and ordinary attachments share
 the 20-file and 25-MiB send limits.
 
+Cloudflare Email Service accepts at most 25 MiB for the whole message after encoding. Attachments
+grow by about one third when they are encoded, so a message with more than about 18 MiB of files is
+usually too large. Before delivery, HQBase estimates the encoded size of the headers, text, HTML,
+attachments, and inline images. If the estimate is more than 25 MiB, the send, reply, or forward
+request returns `413 ATTACHMENTS_TOO_LARGE`. HQBase does not start a delivery or a send operation, so
+the draft stays editable.
+
 ### Draft pagination and changes
 
 `GET /drafts` returns one page as a JSON array. Drafts are ordered by `updatedAt`, newest first,
