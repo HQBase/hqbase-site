@@ -236,6 +236,9 @@ while the server delivers the message.
   footer until you change the message. The notice changes to **Message not sent.** or **Reply not
   sent.**, shows the same reason, and gives a **Retry** action. **Retry** and **Send** both send
   the current composer content again.
+- A message that is too large to send fails in this way. Cloudflare accepts at most 25 MiB for the
+  whole message, and attachments grow by about one third when they are sent. The reason says so.
+  Remove or replace files to keep them under about 18 MiB in total, then send again.
 - When the server reports that delivery is pending or uncertain, the message may already be on its
   way. The composer opens again, and the composer and the notice show **Message may have been
   sent.** or **Reply may have been sent.** with the reason. **Retry** checks the same send operation
