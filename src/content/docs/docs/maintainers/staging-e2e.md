@@ -84,7 +84,8 @@ The `hqbase-staging` Environment needs these secrets:
 - `HQBASE_E2E_CLOUDFLARE_API_TOKEN`
 - `HQBASE_E2E_ACCESS_CLIENT_ID`
 - `HQBASE_E2E_ACCESS_CLIENT_SECRET`
-- `HQBASE_E2E_APP_HOSTNAME`
+- `HQBASE_E2E_APP_HOSTNAME` - a name directly below its DNS zone, such as `e2e.example.com`. The DNS
+  wait asks only the parent for the zone nameservers.
 - `HQBASE_E2E_EMAIL_DOMAIN`
 - `HQBASE_E2E_OWNER_EMAIL` - a login on a different domain from
   `HQBASE_E2E_EMAIL_DOMAIN`, so it remains usable when the staging workspace is unavailable.
