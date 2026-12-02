@@ -45,6 +45,10 @@ WebSocket does not add the service-token headers from Playwright's normal HTTP s
 Each signed-release run uses new app and manifest Worker names and new D1, R2, and Queue names. A
 failed first app-Worker deployment therefore cannot leave state that changes a later release test.
 The protected staging hostname remains stable and points to the app Worker for the active run.
+Before the first request to that hostname, the run asks the nameservers of its zone until all of
+them publish the new record. A lookup through the runner's caching resolver before that time can
+keep a "no record" answer for the negative TTL of the zone, which is 30 minutes on Cloudflare. That
+answer would block the run and later runs.
 Cleanup removes the exact recorded run resources. Before cleanup, it reconciles an active run
 Worker into the manifest so the Worker is deleted before its bound Queues. It directly deletes a
 Worker service only when Cloudflare reports that the exact run Worker has no deployments. An unknown
@@ -80,7 +84,8 @@ The `hqbase-staging` Environment needs these secrets:
 - `HQBASE_E2E_CLOUDFLARE_API_TOKEN`
 - `HQBASE_E2E_ACCESS_CLIENT_ID`
 - `HQBASE_E2E_ACCESS_CLIENT_SECRET`
-- `HQBASE_E2E_APP_HOSTNAME`
+- `HQBASE_E2E_APP_HOSTNAME` - a name directly below its DNS zone, such as `e2e.example.com`. The DNS
+  wait asks only the parent for the zone nameservers.
 - `HQBASE_E2E_EMAIL_DOMAIN`
 - `HQBASE_E2E_OWNER_EMAIL` - a login on a different domain from
   `HQBASE_E2E_EMAIL_DOMAIN`, so it remains usable when the staging workspace is unavailable.
