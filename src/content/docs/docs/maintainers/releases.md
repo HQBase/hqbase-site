@@ -179,8 +179,12 @@ archive or versioned records. If publication fails and the release is still a pr
 inspection. Do not delete the candidate or replace its assets to retry.
 
 After publication, it verifies `releases/latest/download/stable.json`, the archive digest, and the
-`deploy` commit. Only then does it post the complete release notes to Discord. A Discord failure
-does not invalidate a verified release. Discord mentions in release notes are disabled.
+`deploy` commit. GitHub can serve the previous Stable record for some time after publication. While
+it serves an older valid record, verification uses the same reads as the Nightly pointer check:
+every five seconds for up to five minutes, 61 reads in total. An invalid signature, a newer version,
+or a changed checksum for the expected version stops the check immediately. Only after the check
+passes does it post the complete release notes to Discord. A Discord failure does not invalidate a
+verified release. Discord mentions in release notes are disabled.
 
 If the announcement was skipped, run **Announce verified Stable release** from `main` with the
 published version. First check the original job to confirm that it did not send the announcement.
