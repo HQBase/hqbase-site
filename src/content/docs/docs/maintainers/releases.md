@@ -89,7 +89,8 @@ URL as a credential because anyone who has it can post to that channel.
    Nightly pointer at `releases/download/nightly/nightly.json`.
    GitHub can serve the older pointer for more than one minute after the upload. While it serves an
    older valid pointer, verification reads the pointer every five seconds for up to five minutes:
-   61 reads, including the initial read. An invalid signature, a newer version, or a changed
+   at most 61 reads, including the initial read. Slow reads use the same five minutes, and no new
+   read starts after that time. An invalid signature, a newer version, or a changed
    checksum for the expected version stops the check immediately. The expected version and checksum
    must match before it passes. If only this check fails, confirm that the public pointer now
    serves the candidate, then re-run only the failed publish job. The re-run uploads the same signed
@@ -181,16 +182,21 @@ inspection. Do not delete the candidate or replace its assets to retry.
 After publication, it verifies `releases/latest/download/stable.json`, the archive digest, and the
 `deploy` commit. GitHub can serve the previous Stable record for some time after publication. While
 it serves an older valid record, verification uses the same reads as the Nightly pointer check:
-every five seconds for up to five minutes, 61 reads in total. An invalid signature, a newer version,
+every five seconds for up to five minutes, at most 61 reads. An invalid signature, a newer version,
 or a changed checksum for the expected version stops the check immediately. Only after the check
-passes does it post the complete release notes to Discord. A Discord failure does not invalidate a
-verified release. Discord mentions in release notes are disabled.
+passes does it post the release notes to Discord.
+
+Stable owners update from the previous Stable release, so the announcement contains the published
+notes of every version after that release, up to the promoted version, newest first. Each version
+has its own heading. Drafts and versions after the promoted version are not included. The
+announcement stops if one of these versions has no published notes. A Discord failure does not
+invalidate a verified release. Discord mentions in release notes are disabled.
 
 If the announcement was skipped, run **Announce verified Stable release** from `main` with the
 published version. First check the original job to confirm that it did not send the announcement.
 This recovery workflow verifies the public signature and archive, the reviewed evidence, GitHub
-Latest, and the `deploy` commit. It then sends the same complete release notes through the same
-Discord sender. It cannot promote a candidate or change release assets. If delivery was attempted
+Latest, and the `deploy` commit. It then builds the same notes since the previous Stable release
+and sends them through the same Discord sender. It cannot promote a candidate or change release assets. If delivery was attempted
 but its result is unknown, inspect Discord before retrying to avoid a duplicate announcement.
 
 Customer deployment still builds the fixed source archive with its frozen dependency lockfile.
