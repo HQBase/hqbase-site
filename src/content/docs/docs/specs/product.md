@@ -76,7 +76,8 @@ multi-domain administration.
 - Candidate publication creates a GitHub prerelease and updates only the signed Nightly pointer.
   It cannot move `deploy` or GitHub Latest, and it does not publish `stable.json` on the candidate.
   While GitHub serves an older, valid signed pointer, verification reads it every five seconds for
-  up to five minutes: 61 reads, including the initial read.
+  up to five minutes: at most 61 reads, including the initial read. Slow reads use the same five
+  minutes, and no new read starts after that time.
   It stops immediately for an invalid signature, a newer version, or a changed checksum for the
   expected version. A stale pointer cannot pass the release gate.
   Stable promotion selects an existing candidate, verifies
